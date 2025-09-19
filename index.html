@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Untukmu, Suci💖</title>
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --accent: #4dffff;
+        --glass: rgba(255, 255, 255, 0.06);
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+      }
+      body {
+        background: radial-gradient(
+            ellipse at 10% 10%,
+            rgba(255, 77, 139, 0.12),
+            transparent 8%
+          ),
+          linear-gradient(180deg, #071025 0%, #081a2a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e6eef8;
+      }
+
+      /* floating hearts canvas */
+      #heart-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* main card */
+      .card {
+        position: relative;
+        z-index: 3;
+        width: min(820px, 96vw);
+        max-width: 980px;
+        padding: 28px;
+        border-radius: 20px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        box-shadow: 0 8px 40px rgba(2, 6, 23, 0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 24px;
+      }
+
+      .left {
+        padding: 16px;
+      }
+      .logo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo .dot {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #ff8ab0);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 6px 20px rgba(255, 77, 139, 0.22);
+      }
+      h1 {
+        margin: 12px 0 6px;
+        font-size: 28px;
+        letter-spacing: 0.2px;
+      }
+      p.lead {
+        margin: 0 0 18px;
+        color: rgba(230, 238, 248, 0.85);
+      }
+
+      /* typewriter message */
+      .typewriter {
+        font-size: 20px;
+        line-height: 1.4;
+        min-height: 68px;
+        white-space: pre-wrap;
+      }
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1.1em;
+        background: var(--accent);
+        vertical-align: middle;
+        margin-left: 6px;
+        animation: blink 1s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* reveal love letter */
+      .love {
+        margin-top: 18px;
+      }
+      .love .btn {
+        background: linear-gradient(90deg, var(--accent), #ff8aab);
+        border: none;
+        padding: 12px 16px;
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(255, 77, 139, 0.18);
+        transition: transform 0.18s;
+      }
+      .love .btn:active {
+        transform: translateY(2px);
+      }
+      .letter {
+        margin-top: 12px;
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.7s ease, opacity 0.5s;
+        opacity: 0;
+      }
+      .letter.open {
+        max-height: 420px;
+        opacity: 1;
+      }
+
+      /* right panel */
+      .right {
+        padding: 18px;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.01)
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .heart-large {
+        width: 160px;
+        height: 160px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 48px;
+        background: linear-gradient(135deg, #ff4d8b, #ff8ab0);
+        box-shadow: 0 20px 60px rgba(255, 77, 139, 0.16);
+        transform: rotate(-6deg);
+        animation: pulse 2.4s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1) rotate(-6deg);
+        }
+        50% {
+          transform: scale(1.06) rotate(-6deg);
+        }
+        100% {
+          transform: scale(1) rotate(-6deg);
+        }
+      }
+      .sparkles {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* confetti burst */
+      .confetti {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* footer */
+      .foot {
+        grid-column: 1/-1;
+        margin-top: 6px;
+        text-align: center;
+        color: rgba(230, 238, 248, 0.6);
+        font-size: 13px;
+      }
+
+      /* responsive */
+      @media (max-width: 860px) {
+        .card {
+          grid-template-columns: 1fr;
+        }
+        .right {
+          order: -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="heart-canvas"></canvas>
+    <div class="card">
+      <div class="left">
+        <div class="logo">
+          <div class="dot">❤</div>
+          <div>
+            <strong>Untukmu, Suci</strong>
+            <div style="font-size: 12px; color: rgba(230, 238, 248, 0.6)">
+              Sebuah animasi kecil dari aku
+            </div>
+          </div>
+        </div>
+        <h1>Hai <span id="name-placeholder">My Sunshine</span>🌸</h1>
+        <p class="lead">
+          Buka surat kecil ini—ketuk tombolnya dan biarkan kata-kata menyapa
+          hatimu.
+        </p>
+
+        <div class="typewriter" id="typewriter"></div>
+        <div class="love">
+          <button class="btn" id="revealBtn">Buka Surat Ini</button>
+          <div class="letter" id="letter">
+            <p>
+              Dear, Suci <br />. Terima kasih udah jadi dirimu yang otentik —
+              hangat, sabar, dan penuh tawa. entah kisah apa yang akan kuhadapi
+              selanjutnya. namun, yang pasti kunantikan hal-hal yang indah kan
+              dilalui bersama.
+            </p>
+            <p>
+              — Dari pengagummu dan datang secara tak sengaja pada kehidupanmu.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="heart-large">❤</div>
+        <div class="sparkles">Sentuhan kecil: ketuk hati untuk kejutan!</div>
+      </div>
+      <div class="foot">
+        Kustomisasi: ganti nama, pesan, atau warna di dalam kode. ❤️
+      </div>
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+
+    <script>
+      // ---------- Small utilities ----------
+      const rand = (a, b) => Math.random() * (b - a) + a;
+
+      // ---------- Floating heart particles on canvas ----------
+      const canvas = document.getElementById("heart-canvas");
+      const ctx = canvas.getContext("2d");
+      let W,
+        H,
+        hearts = [];
+      function resize() {
+        W = canvas.width = innerWidth;
+        H = canvas.height = innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function makeHeart(x, y, r, vx, vy, alpha) {
+        return {
+          x,
+          y,
+          r,
+          vx,
+          vy,
+          alpha,
+          rot: rand(0, Math.PI * 2),
+          rotSpeed: rand(-0.02, 0.02),
+        };
+      }
+      for (let i = 0; i < 22; i++)
+        hearts.push(
+          makeHeart(
+            rand(0, W),
+            rand(0, H),
+            rand(8, 28),
+            rand(-0.3, 0.3),
+            rand(-0.1, 0.4),
+            rand(0.25, 0.95)
+          )
+        );
+
+      function drawHeart(x, y, size, rot, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(size / 40, size / 40);
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.bezierCurveTo(-12, -40, -55, -18, -55, -4);
+        ctx.bezierCurveTo(-55, 26, -22, 46, 0, 66);
+        ctx.bezierCurveTo(22, 46, 55, 26, 55, -4);
+        ctx.bezierCurveTo(55, -18, 12, -40, 0, -12);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255,77,139,0.95)";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function anim() {
+        ctx.clearRect(0, 0, W, H);
+        for (let h of hearts) {
+          h.x += h.vx;
+          h.y -= h.vy;
+          h.rot += h.rotSpeed;
+          h.alpha *= 0.999;
+          if (h.alpha < 0.02) {
+            Object.assign(
+              h,
+              makeHeart(
+                rand(0, W),
+                H + 20,
+                rand(8, 30),
+                rand(-0.3, 0.3),
+                rand(0.1, 1),
+                rand(0.6, 1)
+              )
+            );
+          }
+          drawHeart(h.x, h.y, h.r, h.rot, h.alpha);
+        }
+        requestAnimationFrame(anim);
+      }
+      anim();
+
+      // ---------- Typewriter effect ----------
+      const typeEl = document.getElementById("typewriter");
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      cursor.innerHTML = "";
+      typeEl.appendChild(cursor);
+
+      const lines = [
+        "Kamu tahu nggak? Aku selalu simpan satu senyuman untukmu setiap pagi.",
+      ];
+
+      let li = 0,
+        ci = 0,
+        forward = true;
+      function tick() {
+        const text = lines[li];
+        if (forward) {
+          if (ci < text.length) {
+            typeEl.textContent = text.slice(0, ci + 1);
+            ci++;
+          } else {
+            forward = false;
+            setTimeout(tick, 1500);
+            return;
+          }
+        } else {
+          if (ci > 0) {
+            typeEl.textContent = text.slice(0, ci - 1);
+            ci--;
+          } else {
+            forward = true;
+            li = (li + 1) % lines.length;
+          }
+        }
+        typeEl.appendChild(cursor);
+        setTimeout(tick, forward ? rand(30, 70) : rand(20, 40));
+      }
+      tick();
+
+      // ---------- Reveal letter + confetti ----------
+      const revealBtn = document.getElementById("revealBtn");
+      const letter = document.getElementById("letter");
+      const confettiRoot = document.getElementById("confetti");
+
+      revealBtn.addEventListener("click", () => {
+        const open = !letter.classList.contains("open");
+        if (open) {
+          letter.classList.add("open");
+          burstConfetti();
+          revealBtn.textContent = "Tutup Surat";
+        } else {
+          letter.classList.remove("open");
+          revealBtn.textContent = "Buka Surat Cinta";
+        }
+      });
+
+      // small confetti implementation
+      function burstConfetti() {
+        const fragmentCount = 48;
+        const nodes = [];
+        for (let i = 0; i < fragmentCount; i++) {
+          const n = document.createElement("div");
+          n.style.position = "absolute";
+          n.style.width = "8px";
+          n.style.height = "10px";
+          n.style.left = innerWidth / 2 + rand(-80, 80) + "px";
+          n.style.top = innerHeight / 2 + "px";
+          n.style.pointerEvents = "none";
+          n.style.transform = "translateY(0) rotate(" + rand(0, 360) + "deg)";
+          n.style.opacity = 1;
+          n.style.borderRadius = "2px";
+          const colors = [
+            "#ff4d8b",
+            "#ffd36f",
+            "#7ee7c1",
+            "#b4a1ff",
+            "#ff9aa2",
+          ];
+          n.style.background = colors[Math.floor(rand(0, colors.length))];
+          confettiRoot.appendChild(n);
+          nodes.push(n);
+          (function (el, delay) {
+            const dx = rand(-700, 700);
+            const dy = rand(-600, -120);
+            const rot = rand(-720, 720);
+            el.animate(
+              [
+                { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+                {
+                  transform: `translate(${dx}px,${dy}px) rotate(${rot}deg)`,
+                  opacity: 0,
+                },
+              ],
+              {
+                duration: 1200 + rand(0, 800),
+                easing: "cubic-bezier(.12,.8,.25,1)",
+                delay,
+              }
+            );
+            setTimeout(() => {
+              el.remove();
+            }, 2200 + delay);
+          })(n, i * 6);
+        }
+      }
+
+      // ---------- clickable heart surprise ----------
+      document.querySelector(".heart-large").addEventListener("click", () => {
+        // tiny pulse + quick confetti
+        document
+          .querySelector(".heart-large")
+          .animate(
+            [
+              { transform: "scale(1) rotate(-6deg)" },
+              { transform: "scale(1.12) rotate(-6deg)" },
+              { transform: "scale(1) rotate(-6deg)" },
+            ],
+            { duration: 500, easing: "ease-out" }
+          );
+        burstConfetti();
+      });
+
+      // ---------- small personalization via URL params ----------
+      const params = new URLSearchParams(location.search);
+      const name = params.get("to") || "My Sunshine";
+      document.getElementById("name-placeholder").textContent = name;
+
+      // ---------- keyboard shortcut: press L to toggle letter ----------
+      window.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "l") {
+          revealBtn.click();
+        }
+      });
+    </script>
+  </body>
+</html>
